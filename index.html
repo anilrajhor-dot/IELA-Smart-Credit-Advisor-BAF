@@ -67,7 +67,7 @@ const inr = (n) => "₹" + (isFinite(n) ? Math.round(n) : 0).toLocaleString("en-
 const pct = (n) => (isFinite(n) ? n.toFixed(1) : "0.0") + "%";
 const sum = (...vals) => vals.reduce((a, b) => a + (Number(b) || 0), 0);
 
-const APP_VERSION = "2.2.1"; // also: growth labelled current estimated/following year; Constitution removed; 1.7.3: per-field "Required" hint + popup on every field
+const APP_VERSION = "2.3.0"; // also: growth labelled current estimated/following year; Constitution removed; 1.7.3: per-field "Required" hint + popup on every field
 // v1.7.2 — Removed all override fields incl. Term Loan Amount and Proposed EMI in Step 2 (also: projected turnover; L1 household income, household expenditure, existing bank EMI). Those figures now always follow the earlier steps; old saved overrides are ignored.
 // Change log:
 // v1.7.1 — Training button (graduation-cap icon, top right): opens a panel with step-by-step training videos for
@@ -208,6 +208,56 @@ function speakIn(text, lang) {
     const u = new SpeechSynthesisUtterance(hi ? G2D(text) : text);
     u.voice = v; u.lang = v.lang; u.rate = 0.95; window.__su = u; u.onend = () => { if (window.__su === u) spkSet(false); }; u.onerror = () => { if (window.__su === u) spkSet(false); }; speechSynthesis.speak(u);
   } catch (e) {}
+}
+
+// ================= v2.3.0: how to check CIBIL score free =================
+const CIBIL_HELP = {
+  en: { t: "How to check your CIBIL score free", steps: [
+    "Keep your mobile number linked to PAN and Aadhaar, and keep your PAN card ready.",
+    "Option one, Google Pay: open Google Pay, search for CIBIL score, tap Check your CIBIL score, agree, and enter your PAN if asked. Your score is shown free.",
+    "Option two, PhonePe: open PhonePe, search for Credit Score or Check CIBIL score, agree, and enter your PAN and name as on PAN.",
+    "Option three, Paytm: open Paytm, search for Credit Score, tap Check Free Credit Score, and follow the steps with your PAN.",
+    "Option four, the official website: go to cibil dot com, choose Get your CIBIL score, and register. The official site gives one free report in a year.",
+    "Checking your own score does not reduce it.",
+    "Write the score in the CIBIL box. If it shows 0 or minus 1, you have no credit history, so write NTC. If it is 1 to 649, the member is not eligible now. Pay all dues on time and check again after some months.",
+    "Never share your OTP or password with anyone. These apps may change their menus, so use the search box inside the app."] },
+  hi: { t: "सिबिल स्कोर मुफ़्त कैसे देखें", steps: [
+    "अपना मोबाइल नंबर पैन और आधार से जुड़ा रखें और पैन कार्ड पास रखें।",
+    "पहला तरीका, गूगल पे: गूगल पे खोलें, सर्च में CIBIL score लिखें, Check your CIBIL score दबाएं, सहमति दें और मांगने पर पैन डालें। स्कोर मुफ़्त दिखेगा।",
+    "दूसरा तरीका, फोन पे: फोन पे खोलें, सर्च में Credit Score या Check CIBIL score लिखें, सहमति दें और पैन व पैन के अनुसार नाम डालें।",
+    "तीसरा तरीका, पेटीएम: पेटीएम खोलें, सर्च में Credit Score लिखें, Check Free Credit Score दबाएं और पैन से आगे बढ़ें।",
+    "चौथा तरीका, आधिकारिक वेबसाइट: cibil dot com पर जाएं, Get your CIBIL score चुनें और रजिस्टर करें। साल में एक रिपोर्ट मुफ़्त मिलती है।",
+    "अपना स्कोर खुद देखने से वह कम नहीं होता।",
+    "स्कोर सिबिल वाले खाने में लिखें। यदि 0 या माइनस 1 दिखे तो कोई क्रेडिट इतिहास नहीं है, NTC लिखें। यदि 1 से 649 है तो सदस्य अभी पात्र नहीं है। सभी किस्तें समय पर भरें और कुछ महीनों बाद फिर देखें।",
+    "ओटीपी या पासवर्ड किसी को न बताएं। ऐप्स के मेनू बदल सकते हैं, इसलिए ऐप के अंदर सर्च बॉक्स का उपयोग करें।"] },
+  pa: { t: "ਸਿਬਿਲ ਸਕੋਰ ਮੁਫ਼ਤ ਕਿਵੇਂ ਵੇਖੀਏ", steps: [
+    "ਆਪਣਾ ਮੋਬਾਈਲ ਨੰਬਰ ਪੈਨ ਅਤੇ ਆਧਾਰ ਨਾਲ ਜੁੜਿਆ ਰੱਖੋ ਅਤੇ ਪੈਨ ਕਾਰਡ ਕੋਲ ਰੱਖੋ।",
+    "ਪਹਿਲਾ ਤਰੀਕਾ, ਗੂਗਲ ਪੇ: ਗੂਗਲ ਪੇ ਖੋਲ੍ਹੋ, ਸਰਚ ਵਿੱਚ CIBIL score ਲਿਖੋ, Check your CIBIL score ਦਬਾਓ, ਸਹਿਮਤੀ ਦਿਓ ਅਤੇ ਮੰਗਣ ਤੇ ਪੈਨ ਪਾਓ। ਸਕੋਰ ਮੁਫ਼ਤ ਦਿਸੇਗਾ।",
+    "ਦੂਜਾ ਤਰੀਕਾ, ਫ਼ੋਨ ਪੇ: ਫ਼ੋਨ ਪੇ ਖੋਲ੍ਹੋ, ਸਰਚ ਵਿੱਚ Credit Score ਜਾਂ Check CIBIL score ਲਿਖੋ, ਸਹਿਮਤੀ ਦਿਓ ਅਤੇ ਪੈਨ ਅਨੁਸਾਰ ਨਾਮ ਤੇ ਪੈਨ ਪਾਓ।",
+    "ਤੀਜਾ ਤਰੀਕਾ, ਪੇਟੀਐਮ: ਪੇਟੀਐਮ ਖੋਲ੍ਹੋ, ਸਰਚ ਵਿੱਚ Credit Score ਲਿਖੋ, Check Free Credit Score ਦਬਾਓ ਅਤੇ ਪੈਨ ਨਾਲ ਅੱਗੇ ਵਧੋ।",
+    "ਚੌਥਾ ਤਰੀਕਾ, ਸਰਕਾਰੀ ਵੈੱਬਸਾਈਟ: cibil dot com ਤੇ ਜਾਓ, Get your CIBIL score ਚੁਣੋ ਅਤੇ ਰਜਿਸਟਰ ਕਰੋ। ਸਾਲ ਵਿੱਚ ਇੱਕ ਰਿਪੋਰਟ ਮੁਫ਼ਤ ਮਿਲਦੀ ਹੈ।",
+    "ਆਪਣਾ ਸਕੋਰ ਆਪ ਵੇਖਣ ਨਾਲ ਉਹ ਘਟਦਾ ਨਹੀਂ।",
+    "ਸਕੋਰ ਸਿਬਿਲ ਵਾਲੇ ਖਾਨੇ ਵਿੱਚ ਲਿਖੋ। ਜੇ 0 ਜਾਂ ਮਾਈਨਸ 1 ਦਿਸੇ ਤਾਂ ਕੋਈ ਕ੍ਰੈਡਿਟ ਇਤਿਹਾਸ ਨਹੀਂ, NTC ਲਿਖੋ। ਜੇ 1 ਤੋਂ 649 ਹੈ ਤਾਂ ਮੈਂਬਰ ਹੁਣ ਯੋਗ ਨਹੀਂ। ਸਾਰੀਆਂ ਕਿਸ਼ਤਾਂ ਸਮੇਂ ਤੇ ਭਰੋ ਅਤੇ ਕੁਝ ਮਹੀਨਿਆਂ ਬਾਅਦ ਫਿਰ ਵੇਖੋ।",
+    "ਓਟੀਪੀ ਜਾਂ ਪਾਸਵਰਡ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ। ਐਪਾਂ ਦੇ ਮੀਨੂ ਬਦਲ ਸਕਦੇ ਹਨ, ਇਸ ਲਈ ਐਪ ਦੇ ਅੰਦਰ ਸਰਚ ਬਾਕਸ ਵਰਤੋ।"] },
+};
+function CibilHelp() {
+  const l = useUiLang();
+  const [open, setOpen] = useState(false);
+  const h = CIBIL_HELP[l] || CIBIL_HELP.en;
+  return (
+    <div className="mb-3 border-2 border-amber-600 rounded-xl bg-amber-50 no-print">
+      <div className="flex items-center gap-2 p-2">
+        <button type="button" onClick={() => setOpen(!open)} className="flex-1 text-left text-sm font-semibold text-amber-900">📱 How to check CIBIL score free / सिबिल स्कोर मुफ़्त कैसे देखें <span className="font-normal">{open ? "▲" : "▼"}</span></button>
+        <SpeakBtn getArgs={() => [h.steps.join(" "), l]} />
+      </div>
+      {open && (
+        <div className="px-3 pb-3">
+          <p className="text-xs text-stone-600 mb-2">Language: {l === "en" ? "English" : l === "hi" ? "हिन्दी" : "ਪੰਜਾਬੀ"} (change with the language buttons at the top) / भाषा ऊपर के बटन से बदलें</p>
+          <ol className="list-decimal pl-5 text-sm text-stone-800 space-y-1.5">{h.steps.map((x, i) => <li key={i}>{x}</li>)}</ol>
+        </div>
+      )}
+    </div>
+  );
 }
 function LangPick() {
   const l = useUiLang();
@@ -5011,6 +5061,7 @@ function App() {
 
             <SubHeading>E. Member Credit History with SHG & Banks / एसएचजी व बैंक ऋण इतिहास</SubHeading>
             <FieldGrid fields={CREDIT_HISTORY_FIELDS} obj={credit} setObj={setCredit} />
+            <CibilHelp />
             {cibilLow && <Banner tone="danger">CIBIL score {cibilNum} is below 650: NOT ELIGIBLE for loan. No need to fill the application. / सिबिल स्कोर 650 से कम: ऋण के लिए पात्र नहीं। आवेदन भरने की ज़रूरत नहीं।</Banner>}
             {cibilRaw === "" && <p className="text-xs text-stone-600 mb-3">CIBIL score is optional. If you fill it: 650 or more, or 0 / -1 (no history, write NTC) is fine; below 650 means not eligible. / सिबिल स्कोर वैकल्पिक है। भरें तो 650 या अधिक, या 0 / -1 (कोई इतिहास नहीं, NTC लिखें) ठीक है; 650 से कम पर पात्र नहीं।</p>}
             <p className="text-xs text-amber-900 bg-amber-50 border border-amber-600 rounded p-2 mb-3">Disclose ALL existing loans (SHG, bank, informal, finance company/app). The bank checks CIBIL; an undeclared loan can lead to rejection. / सभी मौजूदा ऋण बताएं। बैंक सिबिल देखता है; छुपाया गया ऋण मिलने पर आवेदन अस्वीकार हो सकता है।</p>
