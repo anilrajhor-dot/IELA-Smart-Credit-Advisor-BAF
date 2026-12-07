@@ -67,7 +67,7 @@ const inr = (n) => "₹" + (isFinite(n) ? Math.round(n) : 0).toLocaleString("en-
 const pct = (n) => (isFinite(n) ? n.toFixed(1) : "0.0") + "%";
 const sum = (...vals) => vals.reduce((a, b) => a + (Number(b) || 0), 0);
 
-const APP_VERSION = "2.3.0"; // also: growth labelled current estimated/following year; Constitution removed; 1.7.3: per-field "Required" hint + popup on every field
+const APP_VERSION = "2.3.1"; // also: growth labelled current estimated/following year; Constitution removed; 1.7.3: per-field "Required" hint + popup on every field
 // v1.7.2 — Removed all override fields incl. Term Loan Amount and Proposed EMI in Step 2 (also: projected turnover; L1 household income, household expenditure, existing bank EMI). Those figures now always follow the earlier steps; old saved overrides are ignored.
 // Change log:
 // v1.7.1 — Training button (graduation-cap icon, top right): opens a panel with step-by-step training videos for
@@ -2097,9 +2097,9 @@ const MEMBER_FIELDS = [
   { k: "pan", l: "PAN Number / पैन संख्या", type: "text", mandatory: true },
   { k: "mobile", l: "Mobile Number / मोबाइल नंबर", type: "text", mandatory: true },
   { k: "email", l: "Email ID / ईमेल आईडी", type: "text", mandatory: true },
-  { k: "idProofDocument", l: "ID Proof Document (e.g. Voter ID/Driving Licence/Passport) / पहचान प्रमाण दस्तावेज़", type: "text" },
+  { k: "idProofDocument", l: "ID Proof Document (e.g. Aadhaar Card/Voter ID/Driving Licence/Passport) / पहचान प्रमाण दस्तावेज़", type: "text" },
   { k: "idProofNo", l: "ID Proof Document No. / पहचान प्रमाण संख्या", type: "text" },
-  { k: "addressProofDocument", l: "Address Proof Document (e.g. Electricity Bill/Voter ID) / पता प्रमाण दस्तावेज़", type: "text" },
+  { k: "addressProofDocument", l: "Address Proof Document (e.g. Aadhaar Card/Electricity Bill/Voter ID) / पता प्रमाण दस्तावेज़", type: "text" },
   { k: "addressProofNo", l: "Address Proof Document No. / पता प्रमाण संख्या", type: "text" },
   { k: "udyam", l: "Udyam Registration No. / उद्यम पंजीकरण संख्या", type: "text", mandatory: true }, { k: "gst", l: "GST Registration No. (only if registered) / जीएसटी पंजीकरण संख्या (केवल यदि पंजीकृत)", type: "text" },
   { k: "memberBankName", l: "Bank Name (Member) / बैंक का नाम (सदस्य)", type: "text" }, { k: "memberBranchName", l: "Branch Name (Member) / शाखा का नाम (सदस्य)", type: "text" },
