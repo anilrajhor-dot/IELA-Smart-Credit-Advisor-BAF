@@ -1,8 +1,8 @@
 // IELA offline support: network first (always the latest when online), saved copy when offline.
-const C = "iela-v212";
+const C = "iela-v221";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(C).then((c) => c.addAll(["./", "index.html", "guide.html", "IELA_narration.json", "manifest.webmanifest"])).catch(() => {}));
+  e.waitUntil(caches.open(C).then((c) => c.addAll(["./", "index.html", "guide.html", "IELA_narration.json", "manifest.webmanifest", "version.json"])).catch(() => {}));
 });
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
