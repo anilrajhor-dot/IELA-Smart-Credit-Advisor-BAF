@@ -1,0 +1,259 @@
+{
+  "identity": {
+    "block": "Selu",
+    "gp": "Ambika",
+    "village": "Wardha Rural",
+    "shgName": "Jai Bhavani SHG",
+    "shgId": "",
+    "district": "Wardha",
+    "state": "Maharashtra",
+    "bankName": "Bank of Maharashtra",
+    "branchName": "Wardha Main",
+    "ifsc": "MAHB0001234",
+    "sbAccount": "60123456789",
+    "memberName": "Rekha Bai",
+    "fatherHusband": "Ramesh Devi",
+    "memberId": "WRD-SHG-0457",
+    "dob": "1988-05-14",
+    "gender": "",
+    "eduQualification": "",
+    "pan": "ABCDE1235G",
+    "mobile": "98765 43211",
+    "email": "",
+    "idProofDocument": "",
+    "idProofNo": "",
+    "addressProofDocument": "",
+    "addressProofNo": "",
+    "udyam": "UDYAM-MH-03-0012345",
+    "gst": "",
+    "memberBankName": "Bank of Maharashtra",
+    "memberBranchName": "Wardha Main",
+    "memberIfsc": "MAHB0001234",
+    "memberSbAccount": "60198765432",
+    "vittaSakhi": "Meena Tai",
+    "dateOfVisit": "2026-01-15"
+  },
+  "documents": {
+    "aadhaarCard": {
+      "status": "Collected",
+      "remarks": ""
+    },
+    "panCard": {
+      "status": "Collected",
+      "remarks": ""
+    },
+    "mobileLinked": {
+      "status": "Collected",
+      "remarks": ""
+    },
+    "gstCert": {
+      "status": "Collected",
+      "remarks": ""
+    },
+    "udyamCert": {
+      "status": "Collected",
+      "remarks": ""
+    },
+    "passbook6mo": {
+      "status": "Collected",
+      "remarks": ""
+    },
+    "shgPassbook": {
+      "status": "Collected",
+      "remarks": ""
+    },
+    "addressProof": {
+      "status": "Collected",
+      "remarks": ""
+    },
+    "premisesPhoto": {
+      "status": "Collected",
+      "remarks": ""
+    },
+    "quotation": {
+      "status": "Collected",
+      "remarks": ""
+    }
+  },
+  "enterprise": {
+    "enterpriseName": "Rekha Tailoring",
+    "enterpriseType": "Services",
+    "activityType": "Tailoring",
+    "startDate": "2019-06-01",
+    "currentActivity": "Grocery & household goods retail",
+    "plannedActivity": "Add cold storage for dairy & beverages",
+    "businessAddress": "Shop No. 4, Main Bazar Road, Selu",
+    "districtState": "Wardha, Maharashtra",
+    "pinCode": "",
+    "premises": "Rented",
+    "monthlyRent": 1200,
+    "experience": 6,
+    "employees": 1,
+    "recordsAvailable": "Yes",
+    "recordsType": "Notebook ledger + mobile app",
+    "socialCategory": "",
+    "shopsActRegn": ""
+  },
+  "credit": {
+    "memberSince": 6,
+    "loansLast3Yrs": 3,
+    "lastLoanAmount": 15000,
+    "highestLoanEver": 20000,
+    "shgLoanOutstanding": 18000,
+    "shgEmi": 1500,
+    "shgInterestRate": 12,
+    "emiDelays": 0,
+    "cumulativeShgSavings": 22000,
+    "ownSbSavings": 8500,
+    "fdRd": 5000,
+    "otherSavings": 2000,
+    "bankLoanOutstanding": 150000,
+    "bankLoanEmi": 4200,
+    "bankLoanInterestRate": 11,
+    "informalLoan": 10000,
+    "informalLoanEmi": 800,
+    "informalLoanInterestRate": 24,
+    "cibilScore": "612"
+  },
+  "loanF": {
+    "totalProjectCost": "",
+    "marginMoney": "",
+    "loanRequested": "",
+    "marginSource": "Bank Savings Account",
+    "facilityType": "",
+    "tenureMonths": 36,
+    "proposedEmi": 4574,
+    "interestRate": 12
+  },
+  "wc": {
+    "wcPurpose": "Stock purchase for festive season",
+    "wcStockType": "Grocery / FMCG packaged goods",
+    "wcCycleDays": 90,
+    "totalWcRequired": 30000,
+    "wcLoanAmount": 27000,
+    "marginPercent": 10
+  },
+  "tl": {
+    "tlPurpose": "Purchase of refrigerator & display shelving",
+    "assetDescription": "Double-door refrigerator + display shelving unit",
+    "newOrReplacement": "New Purchase",
+    "assetLife": 8,
+    "supplierName": "Kelvin Appliances, Wardha",
+    "moratoriumMonths": 2,
+    "quotedPrice": 150000,
+    "tlAmount": 135000,
+    "marginPercent": 10
+  },
+  "h1": {
+    "high": {
+      "months": 3,
+      "dailySale": 1800,
+      "avgMonthlySaleManual": "",
+      "margin": 28,
+      "otherInc": 500
+    },
+    "low": {
+      "months": 3,
+      "dailySale": 900,
+      "avgMonthlySaleManual": "",
+      "margin": 22,
+      "otherInc": 200
+    },
+    "avg": {
+      "months": 6,
+      "dailySale": "",
+      "avgMonthlySaleManual": 42000,
+      "margin": 25,
+      "otherInc": 350
+    }
+  },
+  "h2": {
+    "wages": 18000,
+    "familyLabour": 12000,
+    "rent": 14400,
+    "electricity": 6000,
+    "maintenance": 3600,
+    "transport": 8400,
+    "packing": 4200,
+    "commission": 0,
+    "bankCharges": 600,
+    "gstPaid": 0,
+    "depreciation": 4500,
+    "otherExp1": 2400,
+    "otherExp2": 0,
+    "interestShgOverride": 2160,
+    "interestBankOverride": 16500,
+    "interestInformalOverride": 2400,
+    "interestOtherBankOverride": ""
+  },
+  "govtSubsidy": 6000,
+  "openingStock": 24000,
+  "h3": {
+    "clBankLoanST": 0,
+    "clAdvanceReceived": 0,
+    "clGstPayable": 0,
+    "clOther": 0,
+    "ltOther": 0,
+    "cashInHand": 3500,
+    "advancePaidSuppliers": 0,
+    "otherCA": 0,
+    "landBuilding": 0,
+    "plantMachinery": 150000,
+    "toolsEquipment": 6000,
+    "furniture": 6000,
+    "vehicle": 0,
+    "otherFA": 0,
+    "securityDeposits": 5000,
+    "otherAssets": 0,
+    "clBankLoanSTRate": ""
+  },
+  "drawings": 6000,
+  "proj": {
+    "growthSalesY2": 20,
+    "growthSalesY3": 15,
+    "growthOpexY2": 15,
+    "growthOpexY3": 12,
+    "growthEmployeesY2": 50,
+    "growthEmployeesY3": 0,
+    "growthReason": "New refrigerator lets the shop sell milk, curd and cold drinks; three nearby customers have asked for these."
+  },
+  "k1": {
+    "totalMembers": 5,
+    "earningMembers": 2,
+    "existingHhLoan": "Yes",
+    "hhLoanDetail": "SHG loan (as in Section E)",
+    "houseType": "Semi-Pucca",
+    "bplApl": "APL"
+  },
+  "hhInc": {
+    "wagesSalary": 60000,
+    "farmingIncome": 24000,
+    "livestockIncome": 0,
+    "rentalIncome": 0,
+    "govtTransfers": 12000,
+    "remittances": 0,
+    "otherIncome1": 6000,
+    "otherIncome2": 0
+  },
+  "hhExp": {
+    "housing": 42000,
+    "food": 60000,
+    "transport": 9600,
+    "education": 14400,
+    "medical": 7200,
+    "social": 6000,
+    "otherExpenses": 4800
+  },
+  "emiL1": {
+    "monthlyHHIncomeOverride": "",
+    "monthlyHHExpenditureOverride": "",
+    "existingEmiBankOverride": ""
+  },
+  "projectedTurnoverOverride": "",
+  "papers": {},
+  "bha": {
+    "q": {},
+    "cfg": null,
+    "plan": {}
+  }
+}
